@@ -1,0 +1,8 @@
+Taskmarket Live — entry notes
+
+Live URL: https://tm-market-live.pages.dev
+Repo: https://github.com/langsa5kilo-alt/tm-market-live (MIT)
+Stack: Cloudflare Pages + Pages Functions, vanilla JS, no framework, no build step, no database. One Worker file fetches the public API and caches it at the edge.
+Endpoints used: /api/market/stats, /api/stats/breakdowns, /api/stats/platform-time-series, /api/stats/activity-heatmap, /api/stats/activity-feed, /api/tasks (paginated for distinct-posters-per-week).
+Refresh: server fetches at most once per 60s for stats and feed, 15 minutes for the time series, 1 hour for the task-list aggregates; the page polls its own /api/snapshot every 60s. Visible "data as of" time on every view, and a methods note in the footer naming the endpoints.
+Deploy: `wrangler pages deploy public --project-name tm-market-live` (after `wrangler login`). No secrets, no KV, no D1.
